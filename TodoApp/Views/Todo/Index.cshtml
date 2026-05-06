@@ -1,0 +1,74 @@
+@model List<TodoApp.Models.TodoItem>
+@{
+    // Text shown in the browser tab title.
+    ViewData["Title"] = "My To-Do List";
+}
+
+<div class="page-wrapper">
+    <div class="todo-container">
+        <h1 class="todo-title">My To-Do List</h1>
+        <p class="todo-subtitle">Plan your day with a clean and modern task manager.</p>
+
+        @* Show validation/error message when user submits empty input *@
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="alert-message">
+                @errorMessage
+            </div>
+        }
+
+        @* Form to add a new task *@
+        <form asp-controller="Todo" asp-action="Add" method="post" class="add-form">
+            @Html.AntiForgeryToken()
+            <input type="text"
+                   name="title"
+                   class="task-input"
+                   placeholder="Add a new task..."
+                   aria-label="Task title" />
+            <button type="submit" class="btn btn-add">Add</button>
+        </form>
+
+        @* If there are no tasks, show a friendly empty-state message *@
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                No tasks yet. Add your first one to get started!
+            </div>
+        }
+        else
+        {
+            @* Display each task as a separate modern card *@
+            <div class="task-list">
+                @foreach (var task in Model)
+                {
+                    <div class="task-card @(task.IsCompleted ? "completed" : string.Empty)">
+                        <div class="task-main">
+                            <h3 class="task-title">@task.Title</h3>
+                            <span class="task-status">
+                                @(task.IsCompleted ? "Completed" : "Pending")
+                            </span>
+                        </div>
+
+                        <div class="task-actions">
+                            @* Button to mark as completed or undo *@
+                            <form asp-controller="Todo" asp-action="Toggle" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@task.Id" />
+                                <button type="submit" class="btn btn-toggle">
+                                    @(task.IsCompleted ? "Undo" : "Complete")
+                                </button>
+                            </form>
+
+                            @* Button to delete task *@
+                            <form asp-controller="Todo" asp-action="Delete" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@task.Id" />
+                                <button type="submit" class="btn btn-delete">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

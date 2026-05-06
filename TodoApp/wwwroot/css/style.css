@@ -1,0 +1,200 @@
+/* Global reset for better spacing consistency */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Overall page styling: centered content with soft gradient background */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef2ff 0%, #f7f9fc 100%);
+    color: #1f2937;
+}
+
+/* Wrapper uses flexbox to center app vertically and horizontally */
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* Main app container card */
+.todo-container {
+    width: 100%;
+    max-width: 760px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    padding: 28px;
+}
+
+.todo-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.todo-subtitle {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+/* Friendly message when there is an input error */
+.alert-message {
+    background-color: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+/* Add-task form layout */
+.add-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+/* Modern input styling */
+.task-input {
+    flex: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* Shared button style */
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Color variants required by the prompt */
+.btn-add {
+    background-color: #2563eb;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.btn-toggle {
+    background-color: #16a34a;
+}
+
+.btn-delete {
+    background-color: #dc2626;
+}
+
+/* Empty state message when no tasks exist */
+.empty-state {
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    color: #64748b;
+    border-radius: 12px;
+    text-align: center;
+    padding: 24px;
+}
+
+/* Task cards section */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Each task as card */
+.task-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: #ffffff;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.task-card:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.task-main {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.task-title {
+    font-size: 1.1rem;
+    word-break: break-word;
+}
+
+.task-status {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Completed task visual treatment */
+.task-card.completed {
+    opacity: 0.72;
+}
+
+.task-card.completed .task-title {
+    text-decoration: line-through;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 640px) {
+    .todo-container {
+        padding: 20px;
+    }
+
+    .add-form {
+        flex-direction: column;
+    }
+
+    .task-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
